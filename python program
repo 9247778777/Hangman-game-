@@ -1,0 +1,62 @@
+
+import random
+words = ["apple", "python", "school", "flower", "laptop"]
+secret_word = random.choice(words)
+guessed_letters = []
+incorrect_guesses = 0
+max_attempts = 6
+print("Welcome to Hangman Game!")
+while incorrect_guesses < max_attempts:
+    display_word = ""
+    for letter in secret_word:
+        if letter in guessed_letters:
+            display_word += letter + " "
+        else:
+           display_word += "_ "
+    print("\nWord:", display_word)
+    print("Incorrect guesses:", incorrect_guesses)
+    print("Remaining chances:", max_attempts - incorrect_guesses)
+    if "_" not in display_word:
+        print("Congratulations! You won!")
+        break
+    guess = input("Guess a letter: ").lower()
+    if len(guess) != 1 or not guess.isalpha():
+        print("Please enter only one letter.")
+        continue
+    if guess in guessed_letters:
+        print("You already guessed this letter!")
+        co
+    guessed_letters.append(guess)
+    if guess in secret_word:
+        print("Correct guess!")
+    else:
+        print("Wrong guess!")
+        incorrect_guesses += 1
+if incorrect_guesses == max_attempts:
+    print("\nGame Over!")
+    print("The correct word was:", secret_word) 
+
+
+OUTPUT:
+
+Welcome to Hangman Game!
+
+Word: _ _ _ _ _ _
+Incorrect guesses: 0
+Remaining chances: 6
+Guess a letter: p
+
+Correct guess!
+
+Word: p _ _ _ _ _
+Incorrect guesses: 0
+Remaining chances: 6
+Guess a letter: y
+
+Correct guess!
+
+Word: p y _ _ _ _
+
+
+
+
