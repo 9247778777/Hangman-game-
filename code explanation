@@ -1,0 +1,12 @@
+Explanation of the code:
+
+-Python concept	Purpose
+-import random	Selects a random word
+-words	Stores five words
+-random.choice()	Selects one word randomly
+-while loop	Runs the game repeatedly
+-if-else	Checks correct or incorrect guesses
+-for loop	Displays guessed letters
+-input()	Takes input from the player
+-list	Stores guessed letters
+-break	Stops the game after winning
